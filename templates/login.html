@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sign In – InPost Logistics</title>
+  <title>Sign In – Falcon Logistics</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
     * { font-family: 'Inter', sans-serif; }
@@ -31,6 +31,7 @@
     .input-shell::placeholder { color: #64748b; }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/monochrome-theme.css') }}" />
 </head>
 <body class="min-h-screen flex items-center justify-center px-4 py-10">
   <div class="w-full max-w-md">
@@ -44,13 +45,8 @@
     </div>
 
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 shadow-lg shadow-blue-500/20 bg-gradient-to-br from-[#1D4ED8] to-[#0D3B66]">
-        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M20 7l-8-4-8 4m16 0v10l-8 4m0-14L4 17m8 4V11"/>
-        </svg>
-      </div>
-      <h1 class="text-3xl font-black tracking-tight text-slate-900">Global <span class="text-[#1D4ED8]">Trackers</span></h1>
+      <img src="/logo.svg" alt="Falcon Logistics" width="200" height="67" class="brand-logo mx-auto mb-4 h-16 w-auto" />
+      <h1 class="text-3xl font-black tracking-tight text-slate-900">Falcon Logistics</h1>
       <p class="text-slate-500 mt-1 text-sm">Logistics Management Platform</p>
     </div>
 
@@ -92,7 +88,7 @@
       </div>
     </div>
 
-    <p class="text-center text-slate-500 text-xs mt-6">© 2026 InPost Logistics. All rights reserved.</p>
+    <p class="text-center text-slate-500 text-xs mt-6">© 2026 Falcon Logistics. All rights reserved.</p>
   </div>
 </body>
 </html>

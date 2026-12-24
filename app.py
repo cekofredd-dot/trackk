@@ -1,6 +1,6 @@
 """
-InPost Logistics - Shipment Tracking Application
-PostgreSQL version for Vercel deployment
+Falcon Logistics shipment tracking application.
+PostgreSQL version for Vercel deployment.
 """
 import os
 import uuid
@@ -16,12 +16,16 @@ import psycopg2.extras
 import cloudinary
 import cloudinary.uploader
 from flask import (Flask, render_template, request, redirect,
-                   url_for, session, flash, Response)
+                   url_for, session, flash, Response, send_file)
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "logistics-royal-dev-secret")
+
+@app.get("/logo.svg")
+def site_logo():
+    return send_file(os.path.join(app.root_path, "logo.svg"), mimetype="image/svg+xml")
 
 UPLOAD_FOLDER = "/tmp" if os.environ.get("DATABASE_URL") else os.path.join("static", "uploads")
 ALLOWED_EXT   = {"png", "jpg", "jpeg", "webp", "gif"}
@@ -419,14 +423,14 @@ def contact():
             def _send():
                 try:
                     msg = MIMEMultipart("alternative")
-                    msg["Subject"] = f"[InPost Logistics Contact] {subject or 'New Enquiry'}"
+                    msg["Subject"] = f"[Falcon Logistics Contact] {subject or 'New Enquiry'}"
                     msg["From"]    = email_config.MAIL_SENDER
                     msg["To"]      = email_config.MAIL_SENDER
                     msg["Reply-To"] = email
                     html = f"""
                     <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto">
                       <div style="background:#1e3a5f;padding:24px 32px">
-                        <h1 style="color:#fff;margin:0;font-size:20px">&#128231; New Contact Form — InPost Logistics</h1>
+                        <h1 style="color:#fff;margin:0;font-size:20px">&#128231; New Contact Form — Falcon Logistics</h1>
                       </div>
                       <div style="padding:28px;font-size:14px;color:#334155">
                         <p><strong>Name:</strong> {name}</p>
@@ -457,11 +461,7 @@ def public_track():
         shipment = query("SELECT * FROM shipments WHERE tracking_number = ?",
                          (tracking_number,), one=True)
         if shipment:
-            history = query(
-                "SELECT * FROM shipment_history WHERE shipment_id = ? ORDER BY updated_at ASC",
-                (shipment["id"],)
-            )
-            result = shipment
+            return redirect(url_for("public_tracking_result", tracking_number=tracking_number))
         else:
             error = f'No shipment found for "{tracking_number}". Please check and try again.'
     elif request.method == "POST":
@@ -469,6 +469,25 @@ def public_track():
     return render_template("public_track.html",
                            result=result, history=history,
                            error=error, tracking_number=tracking_number)
+
+@app.route("/tracking/<tracking_number>")
+def public_tracking_result(tracking_number):
+    tracking_number = tracking_number.strip().upper()
+    result = query("SELECT * FROM shipments WHERE tracking_number = ?",
+                   (tracking_number,), one=True)
+    if not result:
+        return render_template(
+            "public_track.html", result=None, history=[],
+            error=f'No shipment found for "{tracking_number}". Please check and try again.',
+            tracking_number=tracking_number
+        ), 404
+
+    history = query(
+        "SELECT * FROM shipment_history WHERE shipment_id = ? ORDER BY updated_at ASC",
+        (result["id"],)
+    )
+    return render_template("public_track.html", result=result, history=history,
+                           error=None, tracking_number=tracking_number)
 
 
 # ── Auth ──────────────────────────────────────────────────────────────────────
@@ -861,14 +880,14 @@ def _send_update_email(to_email, username, tracking_number, city, status):
     def _send():
         try:
             msg = MIMEMultipart("alternative")
-            msg["Subject"] = f"InPost Logistics Update: {tracking_number} — {status}"
+            msg["Subject"] = f"Falcon Logistics Update: {tracking_number} — {status}"
             msg["From"]    = email_config.MAIL_SENDER
             msg["To"]      = to_email
             html = f"""
             <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;
                         border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
               <div style="background:#1e3a5f;padding:24px 32px">
-                <h1 style="color:#fff;margin:0;font-size:22px">&#128230; InPost Logistics</h1>
+                <h1 style="color:#fff;margin:0;font-size:22px">&#128230; Falcon Logistics</h1>
                 <p style="color:#93c5fd;margin:6px 0 0;font-size:13px">Shipment Status Update</p>
               </div>
               <div style="padding:32px">

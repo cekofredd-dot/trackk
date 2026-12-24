@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Edit {{ shipment['tracking_number'] }} - InPost Logistics Admin</title>
+  <title>Edit {{ shipment['tracking_number'] }} - Falcon Logistics Admin</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/location-autocomplete.css') }}"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/monochrome-theme.css') }}" />
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800">
   <nav class="border-b border-slate-200 bg-slate-900 px-4 py-4 text-white">
     <div class="mx-auto flex max-w-5xl items-center justify-between">
-      <a href="{{ url_for('admin_dashboard') }}" class="text-sm font-semibold text-slate-200 hover:text-white">&larr; Admin dashboard</a>
+      <div class="flex items-center gap-4">
+        <img src="/logo.svg" alt="Falcon Logistics" width="120" height="40" class="brand-logo h-9 w-auto" />
+        <a href="{{ url_for('admin_dashboard') }}" class="text-sm font-semibold text-slate-200 hover:text-white">&larr; Admin dashboard</a>
+      </div>
       <span class="text-sm text-slate-300">{{ session.username }}</span>
     </div>
   </nav>
