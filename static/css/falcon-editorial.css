@@ -40,12 +40,12 @@ footer::before {
 
 header::after {
   bottom: -42px;
-  animation: falcon-header-marker 9s ease-in-out infinite alternate;
+  animation: falcon-header-marker 9s linear infinite;
 }
 
 footer::before {
   top: -42px;
-  animation: falcon-footer-marker 11s ease-in-out infinite alternate;
+  animation: falcon-footer-marker 11s linear infinite;
 }
 
 header::before,
@@ -62,7 +62,7 @@ footer::after {
 
 header::before {
   bottom: -16px;
-  animation: falcon-header-van 13s ease-in-out infinite alternate;
+  animation: falcon-header-van 13s linear infinite;
 }
 
 footer::after {
@@ -586,7 +586,7 @@ footer a:hover::after {
 .falcon-route-art__dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: falcon-route-spin 3.2s linear infinite;
+  animation: none;
 }
 
 .falcon-eyebrow span,
@@ -638,12 +638,6 @@ button[type="submit"]::after,
   50% { opacity: 0.5; box-shadow: 0 0 7px rgb(216 250 86 / 35%); }
 }
 
-@keyframes falcon-route-spin {
-  0% { transform: scale(.72) rotate(0deg); }
-  50% { transform: scale(1.18) rotate(180deg); }
-  100% { transform: scale(.72) rotate(360deg); }
-}
-
 @keyframes falcon-ramp-pulse {
   0% { transform: scale(.82); opacity: .55; }
   45% { transform: scale(1.12); opacity: 1; }
@@ -656,27 +650,27 @@ button[type="submit"]::after,
 }
 
 @keyframes falcon-header-marker {
-  0% { left: 3%; transform: translateY(0) rotate(-2deg) scale(.92); }
-  50% { transform: translateY(-3px) rotate(2deg) scale(1.08); }
-  100% { left: calc(97% - 52px); transform: translateY(0) rotate(-2deg) scale(.92); }
+  from { left: -72px; transform: translateY(0) scale(.92); }
+  50% { transform: translateY(-3px) scale(1.08); }
+  to { left: calc(100% + 20px); transform: translateY(0) scale(.92); }
 }
 
 @keyframes falcon-header-van {
-  0% { left: 8%; transform: translateY(0); }
+  from { left: -56px; transform: translateY(0); }
   50% { transform: translateY(-2px); }
-  100% { left: calc(92% - 38px); transform: translateY(0); }
+  to { left: calc(100% + 20px); transform: translateY(0); }
 }
 
 @keyframes falcon-footer-marker {
-  0% { left: 3%; transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-3px) rotate(2deg); }
-  100% { left: calc(97% - 52px); transform: translateY(0) rotate(-2deg); }
+  from { left: -72px; transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  to { left: calc(100% + 20px); transform: translateY(0); }
 }
 
 @keyframes falcon-footer-car {
-  0% { left: 12%; transform: translateY(0); }
+  from { left: -56px; transform: translateY(0); }
   50% { transform: translateY(-2px); }
-  100% { left: calc(88% - 34px); transform: translateY(0); }
+  to { left: calc(100% + 20px); transform: translateY(0); }
 }
 
 @keyframes falcon-lorry-popup {
