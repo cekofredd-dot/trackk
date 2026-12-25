@@ -107,6 +107,15 @@
       border: 1px solid rgba(148, 163, 184, 0.14);
       box-shadow: 0 18px 40px rgba(11,42,91, 0.04);
     }
+
+    @media print {
+      header, footer, .track-search-panel, .no-print, #map, #map-status {
+        display: none !important;
+      }
+      body { background: white !important; }
+      main { max-width: none !important; padding: 0 !important; }
+      section { break-inside: avoid; box-shadow: none !important; }
+    }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/monochrome-theme.css') }}" />
@@ -136,7 +145,8 @@
   </header>
 
   <main class="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
-    <section class="soft-panel mb-8 overflow-hidden rounded-[30px] border border-[#e6edf6] p-6 shadow-[0_30px_60px_rgba(11,42,91,0.08)] sm:p-8">
+    {% if not result %}
+    <section class="track-search-panel soft-panel mb-8 overflow-hidden rounded-[30px] border border-[#e6edf6] p-6 shadow-[0_30px_60px_rgba(11,42,91,0.08)] sm:p-8">
       <div class="mb-5 inline-flex items-center gap-3 rounded-full border border-[#dfeaf3] bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">
         <span class="h-2.5 w-2.5 rounded-full bg-[#2563EB] animate-pulse"></span>
         Live shipment tracking
@@ -192,8 +202,18 @@
         </div>
       </div>
     </section>
+    {% endif %}
 
     {% if result %}
+    <div class="no-print mb-6 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Shipment result</div>
+        <div class="mt-1 font-mono text-sm font-semibold text-slate-800">{{ result['tracking_number'] }}</div>
+      </div>
+      <button type="button" onclick="window.print()" class="rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#173da9]">
+        Download / Print
+      </button>
+    </div>
     {% if result['image_filename'] %}
     <section class="mt-8 rounded-[30px] border border-slate-200 bg-white p-6 shadow-[0_20px_60px_rgba(11,42,91,0.05)]">
       <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
