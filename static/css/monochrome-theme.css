@@ -138,9 +138,26 @@ body[class*="bg-[radial-gradient"] .text-white {
   background-color: #111111 !important;
 }
 
+button,
+input[type="submit"],
+input[type="button"],
+[role="button"],
+.primary-btn,
+.secondary-btn,
+.glow-btn,
+.nav-pill,
+[class*="primary-btn"],
+[class*="glow-btn"] {
+  color: #ffffff !important;
+}
+
 .brand-logo,
 iframe[title*="chat" i] {
   filter: grayscale(1);
+}
+
+.brand-logo {
+  filter: grayscale(1) brightness(0) !important;
 }
 
 .hero-title,
