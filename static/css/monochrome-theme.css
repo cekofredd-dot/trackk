@@ -165,11 +165,6 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12) !important;
 }
 
-.photo-frame img,
-.showcase-panel img {
-  filter: grayscale(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

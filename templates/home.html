@@ -1,9 +1,19 @@
 ﻿{% macro photo(name, alt, sizes, cls, eager=False) -%}
+{% set photo_ids = {
+  'hero-port': 'photo-1494412519320-aa613dfb7738',
+  'sea-freight': 'photo-1578575437130-527eed3abbec',
+  'air-freight': 'photo-1436491865332-7a61a109cc05',
+  'warehousing': 'photo-1586528116311-ad8dd3c8310d',
+  'customs': 'photo-1601584115197-04ecc0da31d7',
+  'import': 'photo-1519003722824-194d4455a60c',
+  'trucking': 'photo-1601584115197-04ecc0da31d7'
+} %}
+{% set source = 'https://images.unsplash.com/' ~ photo_ids.get(name, photo_ids['hero-port']) ~ '?fm=webp&fit=crop&crop=entropy&q=84&w=' %}
 <picture>
   <source type="image/webp"
-          srcset="{{ url_for('static', filename='img/photos/' ~ name ~ '-480.webp') }} 480w, {{ url_for('static', filename='img/photos/' ~ name ~ '-900.webp') }} 900w, {{ url_for('static', filename='img/photos/' ~ name ~ '-1400.webp') }} 1400w"
+          srcset="{{ source }}480 480w, {{ source }}900 900w, {{ source }}1400 1400w, {{ source }}2400 2400w, {{ source }}3840 3840w, {{ source }}7680 7680w"
           sizes="{{ sizes }}" />
-  <img src="{{ url_for('static', filename='img/photos/' ~ name ~ '-900.jpg') }}" alt="{{ alt }}" width="900" height="563" class="{{ cls }}"
+  <img src="{{ source }}2400" alt="{{ alt }}" width="7680" height="4800" class="{{ cls }}"
        {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
 </picture>
 {%- endmacro %}
@@ -30,13 +40,6 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" />
-  <link rel="preload" as="image" type="image/webp"
-        imagesrcset="{{ url_for('static', filename='img/photos/hero-port-480.webp') }} 480w, {{ url_for('static', filename='img/photos/hero-port-900.webp') }} 900w, {{ url_for('static', filename='img/photos/hero-port-1400.webp') }} 1400w"
-        imagesizes="(min-width: 1024px) 520px, 92vw" />
-
   <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
@@ -55,7 +58,7 @@
 
     html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'DejaVu Sans', system-ui, sans-serif;
       background: var(--premium-white);
       color: var(--charcoal);
       -webkit-font-smoothing: antialiased;
@@ -63,7 +66,7 @@
     }
 
     h1, h2, h3, h4, .brand-heading {
-      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      font-family: 'Bitstream Charter', Georgia, serif;
     }
 
     :focus-visible {
@@ -232,6 +235,7 @@
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/monochrome-theme.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/falcon-editorial.css') }}" />
 </head>
 <body>
   <a href="#main" class="skip-link rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] shadow-lg">Skip to content</a>
@@ -282,144 +286,63 @@
   </header>
 
   <main id="main">
-    <section id="home" class="hero-shell overflow-hidden text-white">
-      <div class="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-16">
-        <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div class="min-w-0">
-            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-100 sm:text-xs">
-              <span class="h-2.5 w-2.5 rounded-full bg-blue-300 animate-pulse"></span>
-              Trusted by modern supply chains
-            </div>
-
-            <h1 class="hero-title max-w-2xl font-extrabold leading-[1.05] tracking-tight">
-              Global shipping that keeps your supply chain in motion.
-              <span class="mt-2 block bg-gradient-to-r from-blue-200 via-sky-200 to-white bg-clip-text text-transparent">On time, on track, on brand.</span>
-            </h1>
-
-            <p class="mt-6 max-w-xl text-base text-slate-200 sm:text-lg">
-              From pickup to final delivery, Falcon Logistics coordinates air, sea, warehousing, and customs support with real-time visibility and a team that acts before small issues become costly delays.
-            </p>
-
-            <form action="/track" method="post" class="mt-8 flex w-full max-w-xl flex-col gap-2 rounded-2xl border border-white/15 bg-white/5 p-2 backdrop-blur-sm sm:flex-row sm:gap-3">
-              <label class="flex flex-1 items-center gap-3 rounded-xl bg-white/10 px-4">
-                <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="6"/>
-                  <path d="M20 20l-4.2-4.2" stroke-linecap="round"/>
-                </svg>
-                <span class="sr-only">Tracking number</span>
-                <input
-                  name="tracking_number"
-                  type="text"
-                  required
-                  autocomplete="off"
-                  autocapitalize="characters"
-                  spellcheck="false"
-                  placeholder="Enter tracking number"
-                  class="w-full min-w-0 border-0 bg-transparent py-3.5 text-base text-white placeholder:text-slate-300 focus:outline-none sm:text-sm"
-                />
-              </label>
-              <button type="submit" class="primary-btn rounded-xl px-5 py-3.5 text-sm font-semibold text-white sm:py-3">Track shipment</button>
-            </form>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate-200 sm:gap-4">
-              <a href="#quote" class="secondary-btn inline-flex items-center justify-center rounded-full px-5 py-2.5 font-semibold">Book a shipment</a>
-              <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-                <span class="h-2 w-2 rounded-full bg-blue-300"></span>
-                24/7 shipment monitoring
-              </span>
-            </div>
+    <section id="home" class="falcon-hero">
+      <div class="falcon-hero__picture">
+        {{ photo('hero-port', 'Aerial view of container ships moving through a major port', '(min-width: 1600px) 100vw, 100vw', 'falcon-hero__photo', eager=True) }}
+      </div>
+      <div class="falcon-hero__veil" aria-hidden="true"></div>
+      <svg class="falcon-route-art" viewBox="0 0 900 520" fill="none" aria-hidden="true">
+        <path class="falcon-route-art__path" d="M110 410C245 410 235 180 390 180S515 340 630 270 735 100 830 100" />
+        <circle class="falcon-route-art__dot" r="7"><animateMotion dur="8s" repeatCount="indefinite" path="M110 410C245 410 235 180 390 180S515 340 630 270 735 100 830 100" /></circle>
+        <circle class="falcon-route-art__stop" cx="390" cy="180" r="6" />
+        <circle class="falcon-route-art__stop" cx="630" cy="270" r="6" />
+      </svg>
+      <div class="falcon-hero__content">
+        <div class="falcon-eyebrow"><span></span> Falcon Logistics · Global freight, clearly handled</div>
+        <h1>Freight moves.<br><em>Business moves with it.</em></h1>
+        <p>From first collection to final handoff, one connected team keeps your cargo, paperwork, and people moving in the same direction.</p>
+        <form action="/track" method="post" class="falcon-track-form">
+          <label for="hero-tracking-code">Track a shipment</label>
+          <div class="falcon-track-form__row">
+            <input id="hero-tracking-code" name="tracking_number" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter your tracking number" />
+            <button type="submit" aria-label="Track shipment">Track <span aria-hidden="true">↗</span></button>
           </div>
+        </form>
+        <a class="falcon-hero__secondary" href="#quote">Plan a shipment <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="falcon-hero__caption"><span>01 / 04</span><span>PORT-TO-DOOR, WITHOUT THE GUESSWORK</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
 
-          <div class="relative min-w-0">
-            <div class="hero-grid relative overflow-hidden rounded-[30px] border border-white/15 bg-white/5 p-3 shadow-2xl shadow-[#0B2A5B]/25 sm:p-4">
-              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(74,144,226,0.3),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(37,99,235,0.38),_transparent_35%)]"></div>
-              <div class="relative rounded-[26px] border border-white/10 bg-[#0a1628]/70 p-4 sm:p-5">
-                <div class="showcase-panel overflow-hidden rounded-2xl border border-white/10 shadow-lg shadow-black/20">
-                  {{ photo('hero-port', 'Container ship being loaded at a cargo port', '(min-width: 1024px) 520px, 92vw', 'aspect-[16/10] w-full object-cover', eager=True) }}
-                </div>
-
-                <div class="mt-5 flex items-center justify-between pb-3 text-sm text-slate-200">
-                  <span class="font-medium">Shipment movement</span>
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-200">
-                    <span class="h-1.5 w-1.5 rounded-full bg-sky-300 animate-pulse"></span>Live
-                  </span>
-                </div>
-
-                <div class="rounded-2xl border border-white/10 bg-[#0f1f3d] p-4 shadow-inner shadow-black/10">
-                  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span class="text-slate-300">Tracking</span>
-                    <span class="break-all font-mono text-xs text-blue-200 sm:text-sm">IEL893136190-CARGO</span>
-                  </div>
-                  <div class="space-y-3">
-                    <div class="flex items-center justify-between gap-2 text-sm text-slate-300">
-                      <span>Memphis, TN</span>
-                      <span aria-hidden="true">→</span>
-                      <span class="text-right">New Haven, CT</span>
-                    </div>
-                    <div class="h-2.5 overflow-hidden rounded-full bg-white/10">
-                      <div class="h-full w-[72%] rounded-full bg-gradient-to-r from-blue-400 via-sky-400 to-cyan-300"></div>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-400 sm:text-xs">
-                      <span>Current stop</span>
-                      <span>ETA 2 days</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div class="mini-stat rounded-2xl p-4">
-                    <div class="text-xl font-extrabold text-white sm:text-2xl">40K+</div>
-                    <div class="text-slate-300">Shipments delivered</div>
-                  </div>
-                  <div class="mini-stat rounded-2xl p-4">
-                    <div class="text-xl font-extrabold text-white sm:text-2xl">150+</div>
-                    <div class="text-slate-300">Countries served</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="falcon-marquee" aria-label="Logistics services">
+      <div class="falcon-marquee__track" aria-hidden="true">
+        <span>Air freight</span><b>✳</b><span>Ocean freight</span><b>✳</b><span>Road transport</span><b>✳</b><span>Customs</span><b>✳</b><span>Warehousing</span><b>✳</b>
+        <span>Air freight</span><b>✳</b><span>Ocean freight</span><b>✳</b><span>Road transport</span><b>✳</b><span>Customs</span><b>✳</b><span>Warehousing</span><b>✳</b>
       </div>
     </section>
 
-    <section class="soft-panel border-y border-[#e6edf6]" aria-label="Key figures">
-      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-10 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div class="reveal rounded-3xl border border-[#dfeaf3] bg-white p-5 shadow-sm sm:p-6">
-          <div class="text-3xl font-black text-[#1D4ED8] sm:text-4xl">40K+</div>
-          <div class="mt-2 text-sm text-slate-600">shipments managed monthly</div>
-        </div>
-        <div class="reveal rounded-3xl border border-[#dfeaf3] bg-white p-5 shadow-sm sm:p-6">
-          <div class="text-3xl font-black text-[#0D3B66] sm:text-4xl">150+</div>
-          <div class="mt-2 text-sm text-slate-600">global destinations</div>
-        </div>
-        <div class="reveal rounded-3xl border border-[#dfeaf3] bg-white p-5 shadow-sm sm:p-6">
-          <div class="text-3xl font-black text-[#2563EB] sm:text-4xl">99.2%</div>
-          <div class="mt-2 text-sm text-slate-600">service reliability</div>
-        </div>
-        <div class="reveal rounded-3xl border border-[#dfeaf3] bg-white p-5 shadow-sm sm:p-6">
-          <div class="text-3xl font-black text-[#4A90E2] sm:text-4xl">24/7</div>
-          <div class="mt-2 text-sm text-slate-600">real-time operational support</div>
-        </div>
-      </div>
+    <section class="falcon-principles" aria-label="Our approach">
+      <div><span>01</span><strong>One accountable partner</strong><p>Fewer handoffs to chase. One team coordinating the full journey.</p></div>
+      <div><span>02</span><strong>Visibility at every stage</strong><p>Clear milestones from collection through customs to delivery.</p></div>
+      <div><span>03</span><strong>Plans that adapt</strong><p>Practical options when a route, schedule, or shipment changes.</p></div>
+      <div><span>04</span><strong>People who follow through</strong><p>Real support for the details that keep freight moving.</p></div>
     </section>
 
     <section id="services" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="reveal mx-auto max-w-3xl text-center">
+        <div class="reveal mx-auto max-w-3xl">
         <div class="section-kicker">What we offer</div>
-        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[#1A202C] sm:text-4xl">Comprehensive shipping solutions</h2>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[#1A202C] sm:text-4xl">The right route, built around your cargo.</h2>
         <p class="mt-4 text-base text-slate-600 sm:text-lg">
-          Tailored strategies for air freight, ocean transport, warehousing, customs, and last-mile execution across every major trade route.
+          Practical freight options, coordinated by people who understand what is moving and what is at stake.
         </p>
       </div>
 
       {% set services = [
-        ('air-freight', 'Cargo plane wing above the clouds', 'Air freight', 'Fast transit for urgent cargo, carefully coordinated across airline networks, customs clearance, and final-mile delivery.', 'bg-[#EAF2FF] text-[#1D4ED8]', 'M2 15l8-4 8 4-8 4-8-4zm8-4V4m8 11l2-1v-6l-2 1m-8 5v-6'),
-        ('sea-freight', 'Container ship sailing at sea', 'Sea freight', 'Cost-effective shipping for large, heavy, or consolidated loads with FCL, LCL, and port-to-door coordination.', 'bg-[#EDF2FF] text-[#0D3B66]', 'M3 14h15l2 3V18H3v-4zm2-5h11l3 3v2H5V9zm3-5h8l4 4H6V4z'),
-        ('trucking', 'Freight truck on an open highway', 'LCL & truckload', 'Flexible road freight optimization for partial and full-load transportation with scheduled last-mile precision.', 'bg-[#EEF8FF] text-[#4A90E2]', 'M3 11h18M6 7h12l2 4H4l2-4zm-2 8h18v2H4v-2z'),
-        ('warehousing', 'Warehouse aisle with stacked pallets', 'Warehousing', 'Integrated storage, inventory control, cross-docking, and dispatch planning for short or long-term supply needs.', 'bg-[#F2F7FF] text-[#0D3B66]', 'M4 20V8l8-4 8 4v12m-8-8v8m-8 0h16'),
-        ('customs', 'Logistics team working on import documents', 'Customs brokerage', 'Specialized border compliance, declarations, inspections, and fast documentation to clear goods without delays.', 'bg-[#F0F6FF] text-[#1D4ED8]', 'M7 5h10l3 4v10H4V9l3-4zm3 4h4m-4 4h4'),
-        ('import', 'Aerial view of a busy container terminal', 'Import services', 'End-to-end import support from origin pickup to destination release, documentation, and final delivery coordination.', 'bg-[#F9F2EA] text-[#B7791F]', 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18m-8-9h16'),
+        ('air-freight', 'Freight aircraft lifting through a clear sky', 'Air freight', 'For time-sensitive cargo, we coordinate capacity, paperwork, and onward delivery around the schedule that matters to you.', 'bg-[#EAF2FF] text-[#1D4ED8]', 'M2 15l8-4 8 4-8 4-8-4zm8-4V4m8 11l2-1v-6l-2 1m-8 5v-6'),
+        ('sea-freight', 'Container vessel crossing an open ocean route', 'Ocean freight', 'Move full or shared container loads with a clear plan from port departure to destination handoff.', 'bg-[#EDF2FF] text-[#0D3B66]', 'M3 14h15l2 3V18H3v-4zm2-5h11l3 3v2H5V9zm3-5h8l4 4H6V4z'),
+        ('trucking', 'Freight truck moving goods along a highway', 'Road transport', 'Connect ports, depots, warehouses, and final destinations with flexible pickup and delivery coordination.', 'bg-[#EEF8FF] text-[#4A90E2]', 'M3 11h18M6 7h12l2 4H4l2-4zm-2 8h18v2H4v-2z'),
+        ('warehousing', 'Modern warehouse interior with organized inventory', 'Warehousing', 'Keep inventory closer to demand with storage, handling, and dispatch arranged around your operation.', 'bg-[#F2F7FF] text-[#0D3B66]', 'M4 20V8l8-4 8 4v12m-8-8v8m-8 0h16'),
+        ('customs', 'Freight truck arriving at a customs and logistics hub', 'Customs support', 'Get help organizing declarations and shipment documents, with attention to the details that can slow a border crossing.', 'bg-[#F0F6FF] text-[#1D4ED8]', 'M7 5h10l3 4v10H4V9l3-4zm3 4h4m-4 4h4'),
+        ('import', 'Container terminal with cranes and incoming freight', 'Import coordination', 'Bring origin pickup, port handling, customs steps, and destination delivery into a single coordinated plan.', 'bg-[#F9F2EA] text-[#B7791F]', 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18m-8-9h16'),
       ] %}
       <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {% for img, alt, title, body, icon_cls, icon_path in services %}
@@ -428,6 +351,7 @@
             {{ photo(img, alt, card_sizes, 'feature-photo') }}
           </div>
           <div class="flex flex-1 flex-col px-3 pb-3 sm:px-4 sm:pb-4">
+            <div class="service-index">SERVICE {{ '%02d'|format(loop.index) }}</div>
             <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl {{ icon_cls }}">
               <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="{{ icon_path }}" stroke-linecap="round" stroke-linejoin="round"/>
@@ -444,7 +368,7 @@
       </div>
     </section>
 
-    <section id="solutions" class="bg-[#0B2A5B] py-16 text-white sm:py-20">
+    <section id="solutions" class="falcon-operations bg-[#0B2A5B] py-16 text-white sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div class="reveal">
@@ -490,23 +414,14 @@
 
     <section id="quote" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <div class="reveal rounded-[30px] bg-[#F0F7FF] p-6 sm:p-8">
+        <div class="reveal falcon-reasons rounded-[30px] bg-[#F0F7FF] p-6 sm:p-8">
           <div class="section-kicker">Why choose us</div>
-          <h2 class="mt-4 text-2xl font-extrabold text-[#1A202C] sm:text-3xl">Built for confidence, speed, and control</h2>
-          <div class="mt-8 space-y-6">
-            <div>
-              <div class="text-4xl font-black text-[#1D4ED8]">4.9/5</div>
-              <div class="mt-2 text-slate-600">Average customer satisfaction across premium shipping programs</div>
-            </div>
-            <div>
-              <div class="text-4xl font-black text-[#0D3B66]">2,350+</div>
-              <div class="mt-2 text-slate-600">verified customer reviews and long-term enterprise accounts</div>
-            </div>
-            <figure class="rounded-2xl border border-[#dfeaf3] bg-white p-5 shadow-sm">
-              <blockquote class="text-base leading-7 text-slate-700">“Falcon Logistics delivered our shipment three days early. Their communication and coordination were exceptional from booking to delivery.”</blockquote>
-              <figcaption class="mt-4 font-semibold text-[#1D4ED8]">— Sarah Chen, Beijing</figcaption>
-            </figure>
-          </div>
+          <h2 class="mt-4 text-2xl font-extrabold text-[#1A202C] sm:text-3xl">Clear answers. Practical options. Follow-through.</h2>
+          <ul class="falcon-proof-list list-none p-0">
+            <li><span>01</span> A route plan built around your shipment and timeline.</li>
+            <li><span>02</span> Checkpoints and updates you can share with your team.</li>
+            <li><span>03</span> One contact for changes, exceptions, and delivery.</li>
+          </ul>
         </div>
 
         <div class="reveal rounded-[30px] border border-[#dfeaf3] bg-white p-5 shadow-[0_24px_60px_rgba(11,42,91,0.06)] sm:p-8">
