@@ -19,6 +19,37 @@ h1, h2, h3, h4, .brand-heading {
 
 body * { letter-spacing: 0 !important; }
 
+header,
+footer {
+  position: relative;
+  overflow: visible;
+}
+
+header::after,
+footer::before {
+  content: '';
+  position: absolute;
+  z-index: 60;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 6px rgb(22 163 74 / 22%), 0 8px 22px rgb(22 163 74 / 35%);
+  pointer-events: none;
+}
+
+header::after {
+  bottom: -24px;
+  animation: falcon-header-marker 9s ease-in-out infinite alternate;
+}
+
+footer::before {
+  top: -22px;
+  animation: falcon-footer-marker 11s ease-in-out infinite alternate;
+}
+
 .falcon-hero {
   position: relative;
   display: flex;
@@ -211,7 +242,7 @@ body * { letter-spacing: 0 !important; }
   animation: falcon-dash 18s linear infinite;
 }
 
-.falcon-route-art__dot { fill: #dc2626; filter: drop-shadow(0 0 8px rgb(220 38 38 / 85%)); }
+.falcon-route-art__dot { fill: #16a34a; filter: drop-shadow(0 0 12px rgb(22 163 74 / 90%)); }
 .falcon-route-art__stop { fill: white; stroke: rgb(255 255 255 / 35%); stroke-width: 7; }
 
 .route-lorry-popup {
@@ -600,6 +631,16 @@ button[type="submit"]::after,
   82%, 100% { left: 125%; }
 }
 
+@keyframes falcon-header-marker {
+  0% { left: 3%; transform: rotate(-8deg) scale(.92); }
+  100% { left: calc(97% - 44px); transform: rotate(8deg) scale(1.08); }
+}
+
+@keyframes falcon-footer-marker {
+  0% { left: calc(97% - 44px); transform: rotate(8deg) scale(1.08); }
+  100% { left: 3%; transform: rotate(-8deg) scale(.92); }
+}
+
 @keyframes falcon-lorry-popup {
   from { opacity: 0; transform: scale(.82) translateY(12px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
@@ -652,6 +693,8 @@ button[type="submit"]::after,
   .route-lorry-popup,
   .route-lorry-popup__scene,
   .route-lorry-popup__wheel,
-  .route-lorry-popup__beacon { animation: none !important; }
+  .route-lorry-popup__beacon,
+  header::after,
+  footer::before { animation: none !important; }
   .falcon-hero__photo { transform: none; }
 }
