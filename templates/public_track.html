@@ -108,13 +108,42 @@
       box-shadow: 0 18px 40px rgba(11,42,91, 0.04);
     }
 
+    .print-summary { display: none; }
+
     @media print {
-      header, footer, .track-search-panel, .no-print, #map, #map-status {
+      @page { size: A4 portrait; margin: 8mm; }
+      header, footer, .track-search-panel, .no-print, #map, #map-status,
+      #result-content > :not(.print-summary) {
         display: none !important;
       }
-      body { background: white !important; }
+      body { background: white !important; font-size: 9pt; }
       main { max-width: none !important; padding: 0 !important; }
-      section { break-inside: avoid; box-shadow: none !important; }
+      #result-content { margin: 0 !important; }
+      .print-summary {
+        display: block !important;
+        width: 100%;
+        color: #111827;
+        break-inside: avoid;
+        page-break-after: avoid;
+      }
+      .print-summary * { box-shadow: none !important; }
+      .print-summary table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .print-summary td, .print-summary th {
+        border: 1px solid #d1d5db;
+        padding: 5px 7px;
+        vertical-align: top;
+        word-break: break-word;
+      }
+      .print-summary th {
+        width: 24%;
+        background: #f3f4f6;
+        text-align: left;
+        font-size: 7.5pt;
+        text-transform: uppercase;
+      }
+      .print-summary td { font-size: 8.5pt; }
+      .print-summary .print-title { margin: 0 0 7px; font-size: 16pt; }
+      .print-summary .print-meta { margin: 0 0 8px; font-size: 9pt; }
     }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}" />
@@ -205,6 +234,7 @@
     {% endif %}
 
     {% if result %}
+    <div id="result-content">
     <div class="no-print mb-6 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div>
         <div class="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Shipment result</div>
@@ -214,6 +244,41 @@
         Download / Print
       </button>
     </div>
+
+    <article id="print-summary" class="print-summary">
+      <h1 class="print-title">Shipment Tracking Information</h1>
+      <p class="print-meta"><strong>Tracking Number:</strong> {{ result['tracking_number'] }} &nbsp; | &nbsp; <strong>Status:</strong> {{ result['current_status'] or 'Registered & Pending' }}</p>
+      <table>
+        <tr>
+          <th>Route</th>
+          <td>{{ result['origin'] or result['sender_country'] or 'Not provided' }} &rarr; {{ result['destination'] or result['receiver_address'] or result['destination_address'] or 'Not provided' }}</td>
+          <th>Current Location</th>
+          <td>{{ result['current_location'] or result['sender_address'] or 'Not provided' }}</td>
+        </tr>
+        <tr>
+          <th>Sender</th>
+          <td>{{ result['sender_name'] or 'Not provided' }}<br>{{ result['sender_contact'] or 'Not provided' }}<br>{{ result['sender_address'] or 'Not provided' }}</td>
+          <th>Receiver</th>
+          <td>{{ result['receiver_name'] or 'Not provided' }}<br>{{ result['receiver_contact'] or 'Not provided' }}<br>{{ result['receiver_address'] or result['destination_address'] or 'Not provided' }}</td>
+        </tr>
+        <tr>
+          <th>Shipment</th>
+          <td>{{ result['shipment_description'] or result['description'] or 'Not provided' }}</td>
+          <th>Expected Delivery</th>
+          <td>{{ result['expected_delivery_date'] or result['receiver_date'] or 'Not provided' }} {{ result['expected_delivery_time'] or result['receiver_time'] or '' }}</td>
+        </tr>
+        <tr>
+          <th>Departure</th>
+          <td>{{ result['departure_date'] or result['sender_date'] or 'Not provided' }} {{ result['departure_time'] or result['sender_time'] or '' }}</td>
+          <th>Arrival</th>
+          <td>{{ result['arrival_date'] or result['receiver_date'] or 'Not provided' }} {{ result['arrival_time'] or result['receiver_time'] or '' }}</td>
+        </tr>
+        <tr>
+          <th>Comments</th>
+          <td colspan="3">{{ result['comments'] or 'Your shipment is in safe hands and is ready for delivery.' }}</td>
+        </tr>
+      </table>
+    </article>
     {% if result['image_filename'] %}
     <section class="mt-8 rounded-[30px] border border-slate-200 bg-white p-6 shadow-[0_20px_60px_rgba(11,42,91,0.05)]">
       <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -410,6 +475,7 @@
       <div id="map-status" class="hidden mb-3 rounded-lg border px-3 py-2 text-sm"></div>
       <div id="map" class="rounded-[22px] border border-slate-200"></div>
     </section>
+    </div>
     {% endif %}
   </main>
 
