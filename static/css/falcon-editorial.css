@@ -439,6 +439,36 @@ footer a:hover::after {
   transform-origin: left;
 }
 
+.falcon-route-art__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: falcon-route-spin 3.2s linear infinite;
+}
+
+.falcon-eyebrow span,
+.animate-pulse {
+  animation: falcon-ramp-pulse 1.8s cubic-bezier(.4,0,.6,1) infinite;
+}
+
+.primary-btn::after,
+button[type="submit"]::after,
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 28%;
+  background: rgb(255 255 255 / 25%);
+  transform: skewX(-18deg);
+  animation: falcon-button-sheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.js .reveal.is-visible {
+  will-change: transform, opacity, filter;
+}
+
 @keyframes falcon-reveal-clear {
   from { opacity: 0; transform: translateY(22px); filter: blur(3px); }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
@@ -462,6 +492,23 @@ footer a:hover::after {
 
 @keyframes falcon-pulse {
   50% { opacity: 0.5; box-shadow: 0 0 7px rgb(216 250 86 / 35%); }
+}
+
+@keyframes falcon-route-spin {
+  0% { transform: scale(.72) rotate(0deg); }
+  50% { transform: scale(1.18) rotate(180deg); }
+  100% { transform: scale(.72) rotate(360deg); }
+}
+
+@keyframes falcon-ramp-pulse {
+  0% { transform: scale(.82); opacity: .55; }
+  45% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(.82); opacity: .55; }
+}
+
+@keyframes falcon-button-sheen {
+  0%, 68% { left: -45%; }
+  82%, 100% { left: 125%; }
 }
 
 @media (max-width: 767px) {
@@ -489,6 +536,11 @@ footer a:hover::after {
   .falcon-hero__photo,
   .falcon-eyebrow span,
   .falcon-route-art__path,
-  .falcon-marquee__track { animation: none !important; }
+  .falcon-route-art__dot,
+  .falcon-marquee__track,
+  .animate-pulse,
+  .primary-btn::after,
+  button[type="submit"]::after,
+  .glow-btn::after { animation: none !important; }
   .falcon-hero__photo { transform: none; }
 }
