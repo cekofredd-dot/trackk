@@ -49,7 +49,7 @@ try:
 except ImportError:
     class email_config:
         MAIL_ENABLED  = os.environ.get("MAIL_ENABLED", "false").lower() == "true"
-        MAIL_SENDER   = os.environ.get("MAIL_SENDER", "info@globaltrackerexpress.com")
+        MAIL_SENDER   = os.environ.get("MAIL_SENDER", "info@falconnlogistic.com")
         MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
         MAIL_SMTP     = os.environ.get("MAIL_SMTP", "mail.spacemail.com")
         MAIL_PORT     = int(os.environ.get("MAIL_PORT", "465"))
@@ -294,7 +294,7 @@ def init_db():
             admin_pass = os.environ.get("ADMIN_PASSWORD", "admin123")
             cur.execute(
                 "INSERT INTO users (username, password_hash, email, role) VALUES (%s, %s, %s, 'admin')",
-                ("admin", generate_password_hash(admin_pass), "info@globaltrackerexpress.com")
+                ("admin", generate_password_hash(admin_pass), "info@falconnlogistic.com")
             )
     else:
         # SQLite
@@ -363,7 +363,7 @@ def init_db():
             admin_pass = os.environ.get("ADMIN_PASSWORD", "admin123")
             cur.execute(
                 "INSERT INTO users (username, password_hash, email, role) VALUES (?, ?, ?, 'admin')",
-                ("admin", generate_password_hash(admin_pass), "info@globaltrackerexpress.com")
+                ("admin", generate_password_hash(admin_pass), "info@falconnlogistic.com")
             )
 
     conn.commit()
@@ -392,10 +392,9 @@ def login_required(role=None):
 
 @app.context_processor
 def inject_live_chat():
-    # Tawk.to live chat widget; set TAWK_PROPERTY_ID to an empty value to turn it off.
+    # Set CHATWAY_WIDGET_ID to an empty value to turn the chat widget off.
     return {
-        "tawk_property_id": os.environ.get("TAWK_PROPERTY_ID", "6afec82375e6273cbd60670a").strip(),
-        "tawk_widget_id": os.environ.get("TAWK_WIDGET_ID", "1k7pjrjqv").strip() or "default",
+        "chatway_widget_id": os.environ.get("CHATWAY_WIDGET_ID", "inWmYweZiPaJ").strip(),
     }
 
 
