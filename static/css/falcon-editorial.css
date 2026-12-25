@@ -211,8 +211,97 @@ body * { letter-spacing: 0 !important; }
   animation: falcon-dash 18s linear infinite;
 }
 
-.falcon-route-art__dot { fill: var(--falcon-acid); filter: drop-shadow(0 0 8px var(--falcon-acid)); }
+.falcon-route-art__dot { fill: #dc2626; filter: drop-shadow(0 0 8px rgb(220 38 38 / 85%)); }
 .falcon-route-art__stop { fill: white; stroke: rgb(255 255 255 / 35%); stroke-width: 7; }
+
+.route-lorry-popup {
+  min-width: 190px;
+  overflow: hidden;
+  animation: falcon-lorry-popup 420ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.route-lorry-popup__scene {
+  position: relative;
+  width: 160px;
+  height: 70px;
+  margin: 2px auto 9px;
+  animation: falcon-lorry-drive 1.8s ease-in-out infinite;
+}
+
+.route-lorry-popup__truck {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  left: 8px;
+  height: 42px;
+}
+
+.route-lorry-popup__body {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 102px;
+  height: 32px;
+  border: 2px solid #111827;
+  border-radius: 4px 4px 3px 3px;
+  background: #ef4444;
+}
+
+.route-lorry-popup__cab {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  width: 48px;
+  height: 27px;
+  border: 2px solid #111827;
+  border-left: 0;
+  border-radius: 3px 12px 3px 3px;
+  background: #dc2626;
+}
+
+.route-lorry-popup__cab::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  width: 20px;
+  height: 10px;
+  border: 2px solid #111827;
+  border-radius: 7px 7px 2px 2px;
+  background: #dbeafe;
+}
+
+.route-lorry-popup__wheel {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  border: 4px solid #111827;
+  border-radius: 50%;
+  background: #9ca3af;
+  animation: falcon-lorry-wheel 700ms linear infinite;
+}
+
+.route-lorry-popup__wheel.left { left: 20px; }
+.route-lorry-popup__wheel.right { right: 12px; }
+
+.route-lorry-popup__beacon {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 58px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #111827;
+  border-radius: 50%;
+  background: conic-gradient(#ef4444 0 25%, #fef08a 25% 50%, #ef4444 50% 75%, #fef08a 75% 100%);
+  box-shadow: 0 0 12px rgb(239 68 68 / 75%);
+  animation: falcon-lorry-beacon 400ms linear infinite;
+}
+
+.route-lorry-popup__title { margin-bottom: 3px; font-weight: 800; color: #111827; }
+.route-lorry-popup__label { color: #374151; }
+.route-lorry-popup__details { margin-top: 4px; color: #667085; font-size: 12px; }
 
 .falcon-marquee {
   overflow: hidden;
@@ -511,6 +600,24 @@ button[type="submit"]::after,
   82%, 100% { left: 125%; }
 }
 
+@keyframes falcon-lorry-popup {
+  from { opacity: 0; transform: scale(.82) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes falcon-lorry-drive {
+  0%, 100% { transform: translateX(-3px) rotate(-.4deg); }
+  50% { transform: translateX(4px) rotate(.5deg); }
+}
+
+@keyframes falcon-lorry-wheel {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes falcon-lorry-beacon {
+  to { transform: rotate(360deg); filter: brightness(1.18); }
+}
+
 @media (max-width: 767px) {
   .falcon-hero { min-height: 700px; min-height: calc(100svh - 64px); align-items: flex-end; }
   .falcon-hero__photo { object-position: 57% center; }
@@ -541,6 +648,10 @@ button[type="submit"]::after,
   .animate-pulse,
   .primary-btn::after,
   button[type="submit"]::after,
-  .glow-btn::after { animation: none !important; }
+  .glow-btn::after,
+  .route-lorry-popup,
+  .route-lorry-popup__scene,
+  .route-lorry-popup__wheel,
+  .route-lorry-popup__beacon { animation: none !important; }
   .falcon-hero__photo { transform: none; }
 }
